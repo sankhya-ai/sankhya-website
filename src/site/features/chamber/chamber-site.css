@@ -112,6 +112,17 @@
 .cs-agents { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 .cs-agents li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.95rem; font-size: 0.9rem; }
 
+/* Get it yourself */
+.cs-get__title { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; margin: 3.5rem 0 1.25rem; }
+.cs-gets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; text-align: left; }
+.cs-get { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.cs-get h4 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.cs-get p { margin: 0; color: #4a4642; font-size: 0.92rem; flex: 1; }
+.cs-get .cs-btn { align-self: flex-start; }
+.cs-get .cs-cmd { grid-template-columns: 1fr auto; padding: 0.6rem 0.6rem 0.6rem 0.9rem; border-radius: 12px; background: #f6f4f1; }
+.cs-get .cs-cmd p { display: none; }
+.cs-get .cs-cmd code { font-size: 0.78rem; }
+
 /* Questions */
 .cs-faq { max-width: 860px; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) 1.25rem; }
 .cs-faq h2 { margin-bottom: 1.5rem; }
@@ -137,6 +148,7 @@
   .cs-block { min-height: 280px; }
   .cs-cmd { grid-template-columns: 1fr auto; }
   .cs-cmd p { grid-column: 1 / -1; }
+  .cs-gets { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-btn, .cs-faq summary i { transition: none; }

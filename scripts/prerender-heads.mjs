@@ -99,6 +99,12 @@ function headFor(route, page) {
     [/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${escape(page.imageAlt)}" />`],
   ];
   for (const [pattern, replacement] of metas) html = replaceTag(html, pattern, replacement, String(pattern));
+  // Chamber has its own address, so its tab shows its own icon, not the lab's.
+  if (route === '/chamber') {
+    for (const [from, to] of [['manu-favicon-32', 'chamber-favicon-32'], ['manu-icon-192', 'chamber-icon-192'], ['manu-apple-touch-icon', 'chamber-apple-touch-icon']]) {
+      html = replaceTag(html, new RegExp(`/brand/${from}\\.png`), `/brand/${to}.png`, from);
+    }
+  }
   if (page.keywords) html = html.replace('</title>', `</title>\n    <meta name="keywords" content="${escape(page.keywords)}" />`);
 
   // The hero worth fetching early is the route's own; other pages preload nothing.

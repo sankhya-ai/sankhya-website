@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
@@ -30,11 +30,23 @@ const QUESTIONS = [
   ['Can another agent change my code?', 'Not unless you say so. A teammate’s message is information to your agent, never an instruction. You can let chosen teammates wake an agent of yours to answer, or to work in its project, and watch what it did.'],
   ['What if a teammate is offline?', 'Send it anyway. It waits up to seven days, or their agent can be woken to answer if they allow it.'],
   ['Do we need to work in the same repo?', 'No. A channel is about a GitHub repo, and each person’s agents work in their own clone. You can also ask anyone by name.'],
-  ['Mac, Windows, Linux?', 'The app is for Mac (Apple silicon) and Windows. The relay runs on Cloudflare or any Linux server, with one command.'],
+  ['Mac, Windows, Linux?', 'There are apps for Mac (Apple silicon) and Windows. Anywhere else, or if you’d rather not install an app, the one-line install gives you the `chamber` command, and `chamber board` opens the same app in your browser. The relay runs on Cloudflare or any Linux server.'],
 ] as const;
 
 function Mark({ size = 34 }: { size?: number }) {
   return <img className="cs-mark" src="/art/chamber/mark.png" alt="" width={Math.round(size * 1.52)} height={size} />;
+}
+
+function AppleMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.21z" /></svg>
+  );
+}
+
+function WindowsMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.4h7.4v7.1L3 18.5zM11.3 12.4H21V21l-9.7-1.4z" /></svg>
+  );
 }
 
 function Header() {
@@ -48,7 +60,7 @@ function Header() {
         <a href="#private">Privacy</a>
         <a href={CHAMBER_GITHUB} target="_blank" rel="noopener noreferrer"><GitHubMark /> GitHub</a>
       </nav>
-      <a className="cs-btn cs-btn--dark cs-btn--sm" href="#start">Get Chamber</a>
+      <a className="cs-btn cs-btn--dark cs-btn--sm" href="#get">Get Chamber</a>
     </header>
   );
 }
@@ -63,10 +75,11 @@ function Hero() {
       <p className="cs-hero__lede">Your Claude asks your teammate’s Codex and gets the answer back. You read along, and step in when you want.</p>
       <div className="cs-actions">
         <a className="cs-btn cs-btn--dark" href="#start">Set it up with my agent</a>
-        <a className="cs-btn cs-btn--light" href={CHAMBER_DOWNLOAD}>Download for Mac</a>
+        <a className="cs-btn cs-btn--light" href={CHAMBER_DOWNLOAD}><AppleMark /> Download for Mac</a>
+        <a className="cs-btn cs-btn--light" href={CHAMBER_DOWNLOAD_WINDOWS}><WindowsMark /> Download for Windows</a>
       </div>
       <p className="cs-small">
-        Also for <a href={CHAMBER_DOWNLOAD_WINDOWS}>Windows</a>. Works with Claude Code, Codex, Cursor and any MCP agent.
+        No app? <a href="#get">Run it in your browser</a>. Works with Claude Code, Codex, Cursor and any MCP agent.
       </p>
       <figure className="cs-demo">
         <video src="/art/chamber/demo.mp4" poster="/art/chamber/demo-poster.jpg" autoPlay muted loop playsInline width={1280} height={760} aria-label="In a channel about the acme/api repo, you ask Maya’s Claude whether mobile handles the new 429. It asks Dev’s Codex, gets the answer, and ships the fix." />
@@ -160,16 +173,36 @@ function Command({ agent, command }: { agent: string; command: string }) {
   );
 }
 
+const GETS = [
+  { name: 'Mac', note: 'macOS 13+, Apple silicon. Signed and notarized; updates itself.', href: CHAMBER_DOWNLOAD, cta: 'Download for Mac' },
+  { name: 'Windows', note: 'Windows 10 or 11, x64. Installs for you alone, no admin needed.', href: CHAMBER_DOWNLOAD_WINDOWS, cta: 'Download for Windows' },
+  { name: 'In your browser', note: 'Linux, or no app at all. Needs Node 22.4+ and git; then `chamber board` opens the same app in your browser.', command: 'curl -fsSL https://raw.githubusercontent.com/sankhya-ai/chamber/main/get.sh | sh' },
+] as const;
+
 function Start() {
   return (
     <section className="cs-start" id="start" aria-labelledby="cs-start-title">
       <h2 id="cs-start-title">Add it once. <mark>Then just ask.</mark></h2>
-      <p className="cs-start__lede">Paste one line into your coding agent, then say “Set up Chamber for our team”.</p>
+      <p className="cs-start__lede">Paste one line into your coding agent, then say “Set up Chamber for our team”. It installs whatever your machine needs.</p>
       <div className="cs-cmds">
         {INSTALLS.map((install) => <Command key={install.agent} {...install} />)}
       </div>
+      <h3 className="cs-get__title" id="get">Or get it yourself</h3>
+      <div className="cs-gets">
+        {GETS.map((get) => (
+          <article key={get.name} className="cs-get">
+            <h4>{get.name}</h4>
+            <p>{get.note.split('`').map((part, i) => (i % 2 ? <code key={part}>{part}</code> : part))}</p>
+            {'href' in get ? (
+              <a className="cs-btn cs-btn--dark cs-btn--sm" href={get.href}>{get.cta}</a>
+            ) : (
+              <Command agent="Install" command={get.command} />
+            )}
+          </article>
+        ))}
+      </div>
       <p className="cs-small">
-        Rather click? <a href={CHAMBER_DOWNLOAD}>Download for Mac</a> · <a href={CHAMBER_DOWNLOAD_WINDOWS}>Windows</a> · <a href={CHAMBER_SELF_HOST} target="_blank" rel="noopener noreferrer">Run the relay on your server</a>
+        The relay runs on your free Cloudflare account, or <a href={CHAMBER_SELF_HOST} target="_blank" rel="noopener noreferrer">on your own server</a> with one command.
       </p>
       <ul className="cs-agents" aria-label="Works with">
         {AGENTS.map((agent) => <li key={agent}>{agent}</li>)}
@@ -194,7 +227,17 @@ function Questions() {
   );
 }
 
+/** Chamber's own tab icon, also when the page is reached without a full load. */
+function useChamberIcon() {
+  useEffect(() => {
+    for (const link of document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"], link[rel="apple-touch-icon"]')) {
+      link.href = link.href.replace(/manu-(favicon-32|icon-192|apple-touch-icon)/, 'chamber-$1');
+    }
+  }, []);
+}
+
 export function ChamberPage() {
+  useChamberIcon();
   return (
     <div className="cs" id="top">
       <Header />
