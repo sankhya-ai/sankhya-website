@@ -97,8 +97,8 @@ function Hero() {
 function HeroScene() {
   return (
     <div className="cs-scene" aria-hidden="true">
-      <svg className="cs-scene__path" viewBox="0 0 520 470" preserveAspectRatio="none">
-        <path d="M 250 120 C 440 90, 520 210, 380 292" />
+      <svg className="cs-scene__path" viewBox="0 0 470 470" preserveAspectRatio="none">
+        <path d="M 232 120 C 390 92, 440 200, 340 292" />
       </svg>
       <div className="cs-desk cs-desk--a">
         <p className="cs-desk__who"><span className="cs-dot" />Maya’s laptop <i>Claude Code</i></p>
