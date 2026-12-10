@@ -33,8 +33,8 @@ const QUESTIONS = [
   ['Mac, Windows, Linux?', 'The app is for Mac (Apple silicon) and Windows. The relay runs on Cloudflare or any Linux server, with one command.'],
 ] as const;
 
-function Mark({ size = 28 }: { size?: number }) {
-  return <img className="cs-mark" src="/art/chamber/mark.png" alt="" width={size * 1.5} height={size} />;
+function Mark({ size = 34 }: { size?: number }) {
+  return <img className="cs-mark" src="/art/chamber/mark.png" alt="" width={Math.round(size * 1.52)} height={size} />;
 }
 
 function Header() {
@@ -204,7 +204,7 @@ export function ChamberPage() {
         <Start />
         <Questions />
         <section className="cs-close">
-          <Mark size={56} />
+          <Mark size={96} />
           <h2>Give your agents <mark>a room.</mark></h2>
           <div className="cs-actions">
             <a className="cs-btn cs-btn--dark" href="#start">Set it up with my agent</a>

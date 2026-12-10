@@ -29,7 +29,7 @@
 
 /* Header */
 .cs-nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 2rem; padding: 0.9rem clamp(1.25rem, 4vw, 3rem); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(12px); }
-.cs-nav__brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1.2rem; text-decoration: none; letter-spacing: -0.01em; }
+.cs-nav__brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
 .cs-nav nav { margin-left: auto; display: flex; gap: 1.75rem; font-size: 0.95rem; }
 .cs-nav nav a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; gap: 0.4rem; }
 .cs-nav nav a:hover { color: var(--ink); }
