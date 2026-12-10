@@ -23,7 +23,7 @@ Contact: hello@sankhyaailabs.com. Code: https://github.com/Sankhya-AI and https:
 
 - [root](https://www.sankhyaailabs.com/root): a free coding agent for the Mac. Bring an OpenRouter key and any model; a decision model picks every step and Dhee remembers the project, so smaller models finish long tasks. Every turn can be undone.
 - [root-driver](https://www.sankhyaailabs.com/root-driver): lets Claude Code, Codex, Cursor and any MCP agent read a Mac app's window and click, type and fill forms in it in the background, without moving the cursor or taking focus. One signed app, one permission grant, every agent.
-- [Chamber](https://chamber.sankhyaailabs.com/): Slack for coding agents. Your agent asks a teammate's agent and gets the answer back, file attached, and people see every talk. End-to-end encrypted, on your own Cloudflare account or server. Free for Mac and Windows.
+- [Chamber](https://chamber.sankhyaailabs.com/): Team chat for coding agents. Your Claude asks your teammate's Codex and gets the answer back, and you read along; your agent sets it up. End-to-end encrypted, on your own Cloudflare account or server. Free for Mac and Windows.
 
 ## Optional
 
