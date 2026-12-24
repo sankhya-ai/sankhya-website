@@ -17,9 +17,10 @@ import { CHAMBER_DOWNLOAD, CHAMBER_DOWNLOAD_WINDOWS, CHAMBER_GITHUB, CHAMBER_SEL
  */
 
 const INSTALLS = [
-  { agent: 'Claude Code', command: '/plugin install chamber --marketplace sankhya-ai/chamber' },
+  { agent: 'Claude Code', command: 'claude plugin marketplace add sankhya-ai/chamber && claude plugin install chamber@chamber' },
   { agent: 'Codex', command: 'codex plugin marketplace add sankhya-ai/chamber && codex plugin add chamber@chamber' },
   { agent: 'Cursor & others', command: 'npx skills add sankhya-ai/chamber' },
+  { agent: 'Inside any agent', command: 'Set up Chamber for me: read https://raw.githubusercontent.com/sankhya-ai/chamber/main/SETUP.md and follow it.' },
 ] as const;
 
 const AGENTS = ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'Antigravity', 'VS Code', 'Windsurf', 'Any MCP agent'] as const;
@@ -214,7 +215,7 @@ function Start() {
   return (
     <section className="cs-start" id="start" aria-labelledby="cs-start-title">
       <h2 id="cs-start-title">Add it once. <mark>Then just ask.</mark></h2>
-      <p className="cs-start__lede">Paste one line into your coding agent, then say “Set up Chamber for our team”. It installs whatever your machine needs.</p>
+      <p className="cs-start__lede">Paste your agent’s line into a terminal. Then open a new session with it and say “Set up Chamber for our team”. It installs whatever your machine needs.</p>
       <div className="cs-cmds">
         {INSTALLS.map((install) => <Command key={install.agent} {...install} />)}
       </div>
